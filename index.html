@@ -104,7 +104,7 @@
 							<source src="media/sounds/03UnderwaterTheme.mp3" type="audio/mp3"/>
 						    no es soportada la Etiqueta "audio"
 						</audio>
-			    </div>-->
+			    </div>
 			</div>
 
 			<div>
@@ -115,8 +115,55 @@
 				<button type="button" id="play" class="btn btn-primary">Reproducir</button>
 				<button type="button" id="pause" class="btn btn-primary">Pausar</button>
 			</div>
+		-->
 
-			<script type="text/javascript">
+		<div id="drumSet">
+			<button type="button" id="KeyW" class="btn btn-secondary">Tambor 1</button>
+			<button type="button" id="KeyA" class="btn btn-secondary">Tambor 2</button>
+			<button type="button" id="KeyS" class="btn btn-secondary">Tambor 3</button>
+			<button type="button" id="KeyD" class="btn btn-secondary">Tambor 4</button>
+			<button type="button" id="KeyJ" class="btn btn-secondary">Snare</button>
+			<button type="button" id="KeyK" class="btn btn-secondary">Crash</button>
+			<button type="button" id="KeyL" class="btn btn-secondary">Kick Bass</button>
+		</div>
+
+		<script type="text/javascript">
+
+			var audio = new Audio()
+
+			const sounds = {
+			 'KeyW':'https://www.virtualdrumming.com/drums/virtual-drum-sounds/hip-hop/tom1.ogg',
+			 'KeyA':'https://www.virtualdrumming.com/drums/virtual-drum-sounds/hip-hop/tom2.ogg',
+			 'KeyS':'https://www.virtualdrumming.com/drums/virtual-drum-sounds/hip-hop/tom3.ogg',
+			 'KeyD':'https://www.virtualdrumming.com/drums/virtual-drum-sounds/hip-hop/pad1.ogg',
+			 'KeyJ':'https://www.virtualdrumming.com/drums/virtual-drum-sounds/hip-hop/snare1.ogg',
+			 'KeyK':'https://freesound.org/data/previews/263/263132_2064400-lq.mp3',
+			 'KeyL':'https://pacdv.com/sounds/interface_sound_effects/sound94.wav'
+			}
+			
+			const play = sound => {
+				console.log("Sonando: ",sound);
+				var audio = new Audio(sound);
+				audio.play();
+			}
+
+			document.getElementById('drumSet').addEventListener('click',function(e){
+				const tgt = e.target.closest('button');
+				if(tgt) play(sounds[tgt.id]);
+			});
+
+			window.addEventListener('keypress', function(e){
+				console.log(e.code);
+				if(sounds[e.code]){
+					console.log("Presionando la tecla: ", e.code);
+					document.getElementById(e.code).click();
+				}
+			});
+
+			
+		</script>
+
+			<!--<script type="text/javascript">
 				window.onload = () => {
 					const audio = document.getElementById("reproductor");
 					const play = document.getElementById("play");
@@ -132,7 +179,7 @@
 						audio.pause();
 					}
 				}
-			</script>
+			</script>-->
 		</main>
 	</body>
 </html>
